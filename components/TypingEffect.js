@@ -14,6 +14,9 @@ const TypingText = styled.h1`
   white-space: nowrap;
   border-right: 3px solid #fff;
   animation: ${blink} 0.7s step-end infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
   @media screen and (min-width: 750px) {
     font-size: 2rem;
   }
@@ -21,12 +24,30 @@ const TypingText = styled.h1`
 
 const roles = ['> Sr. Front-end', '> Jr. Back-end', '> Jr. Full-stack']
 
+const useReducedMotion = () => {
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const handleChange = (event) => setPrefersReducedMotion(event.matches)
+
+    setPrefersReducedMotion(mediaQuery.matches)
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [])
+
+  return prefersReducedMotion
+}
+
 function TypingEffect() {
   const [text, setText] = useState('')
   const [roleIndex, setRoleIndex] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
+    if (prefersReducedMotion) return
+
     const currentRole = roles[roleIndex]
     const typeSpeed = isDeleting ? 50 : 100
     const pauseTime = 2000
@@ -49,9 +70,9 @@ function TypingEffect() {
     }, typeSpeed)
 
     return () => clearTimeout(timeout)
-  }, [text, isDeleting, roleIndex])
+  }, [text, isDeleting, roleIndex, prefersReducedMotion])
 
-  return <TypingText>{text}</TypingText>
+  return <TypingText>{prefersReducedMotion ? roles[0] : text}</TypingText>
 }
 
 export default TypingEffect

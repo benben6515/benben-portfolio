@@ -54,6 +54,9 @@ const Container = styled.section`
   background: rgba(0, 0, 0, 0.6);
   padding: 2rem 0;
   margin: 2rem 0;
+  @media (prefers-reduced-motion: reduce) {
+    overflow-x: auto;
+  }
 `
 
 const Track = styled.div`
@@ -62,6 +65,9 @@ const Track = styled.div`
   animation: ${scroll} 25s linear infinite;
   ${Container}:hover & {
     animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 `
 

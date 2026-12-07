@@ -2,11 +2,13 @@ import React from 'react'
 import { useState, useEffect } from 'react'
 import { BackgroundContainer, Bubbles, Bubble } from '../shared/backgroundStyles'
 
+const BUBBLE_COUNT = 30
+
 const RandomBubbles = () => {
   const [randomArray, setRandomArray] = useState([])
 
   useEffect(() => {
-    setRandomArray(Array(50).fill(null))
+    setRandomArray(Array(BUBBLE_COUNT).fill(null))
   }, [])
 
   return randomArray.map((e, i) => {
@@ -22,7 +24,6 @@ const BackgroundEffect = () => {
   return (
     <BackgroundContainer>
       <Bubbles>
-        <RandomBubbles />
         <RandomBubbles />
       </Bubbles>
     </BackgroundContainer>

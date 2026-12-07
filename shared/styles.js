@@ -90,13 +90,30 @@ const blink = keyframes`
   }
 `
 
-const glow = keyframes`
-from {
+const glowFrom = `
   text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e620e3, 0 0 40px #e620e3, 0 0 50px #e620e3, 0 0 60px #e620e3, 0 0 70px #e620e3;
-}
-to {
+`
+
+const glowTo = `
   text-shadow: 0 0 20px #fff, 0 0 30px #ff6df6, 0 0 40px #ff6df6, 0 0 50px #ff6df6, 0 0 60px #ff6df6, 0 0 70px #ff6df6, 0 0 80px #ff6df6;
-}
+`
+
+const fadeIn = keyframes`
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+`
+
+const fadeOut = keyframes`
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 `
 
 // styled components ------------------------------
@@ -194,12 +211,37 @@ export const HomepageTitle = styled.h1`
   color: #fff;
   font-size: 4.25rem;
   font-family: 'Reenie Beanie', sans-serif;
-  span {
+  > span {
+    position: relative;
+    display: inline-block;
     color: #fff;
     background: linear(#fff, #333);
     text-align: center;
-    animation: ${glow} 1s ease-in-out infinite alternate;
   }
+`
+
+// The title's glow pulses between two pre-rendered states layered over the plain text: only opacity animates,
+// so the blurred text is never re-rasterized per frame and the text itself never fades.
+const glowLayer = (glow, fade) => `
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  ${glow}
+  animation: ${fade} 1s ease-in-out infinite alternate;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+`
+
+export const HomepageTitleGlowFrom = styled.span`
+  ${glowLayer(glowFrom, fadeOut)}
+`
+
+export const HomepageTitleGlowTo = styled.span`
+  opacity: 0;
+  ${glowLayer(glowTo, fadeIn)}
 `
 
 export const HomepageTitleTyping = styled.h1`

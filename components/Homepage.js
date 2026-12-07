@@ -4,7 +4,7 @@ import Link from 'next/link'
 import styled from '@emotion/styled'
 import MyHead from './MyHead'
 
-import { SectionWrapper, HomepageTitle, Card, CardInfo, ButtonWrapper, Button, AboutMe } from '../shared/styles'
+import { SectionWrapper, HomepageTitle, HomepageTitleGlowFrom, HomepageTitleGlowTo, Card, CardInfo, ButtonWrapper, Button, AboutMe } from '../shared/styles'
 import TypingEffect from './TypingEffect'
 import SkillWall from './SkillWall'
 import Testimonials from './Testimonials'
@@ -130,7 +130,12 @@ function Homepage({ data, lang = 'en' }) {
 
       <SectionWrapper>
         <HomepageTitle>
-          Hi, I'm <span>Benben.</span>
+          Hi, I'm{' '}
+          <span>
+            Benben.
+            <HomepageTitleGlowFrom aria-hidden="true">Benben.</HomepageTitleGlowFrom>
+            <HomepageTitleGlowTo aria-hidden="true">Benben.</HomepageTitleGlowTo>
+          </span>
         </HomepageTitle>
         <TypingEffect />
         <Card>
