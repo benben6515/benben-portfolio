@@ -135,7 +135,7 @@ Please use English to answer questions.`
     if (!response.ok) {
       const errorText = await response.text()
       console.error('GLM API error:', response.status, errorText)
-      // throw new Error(`API responded with status: ${response.status}`)
+      return res.status(response.status).json({ error: `API responded with status: ${response.status}` })
     }
 
     const data = await response.json()
