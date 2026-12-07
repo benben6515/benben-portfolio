@@ -442,7 +442,7 @@ export const TerminalToggleButton = styled.button`
 const translations = {
   en: {
     welcome: "Welcome to Benben's terminal. Type /ls for commands.",
-    placeholder: 'Type a command or message...',
+    placeholder: '"Introduce yourself" or "/ls" for more',
     copied: 'URL copied to clipboard!',
     resumeOpened: 'Opening resume page...',
     projectOpened: 'Opening projects page...',
@@ -469,7 +469,7 @@ const translations = {
   },
   tw: {
     welcome: '歡迎來到 Benben 的終端機。輸入 /ls 查看可用指令。',
-    placeholder: '輸入指令或訊息...',
+    placeholder: '"自我介紹一下" 或是 "/ls" 查看更多',
     copied: 'URL 已複製到剪貼簿！',
     resumeOpened: '正在開啟履歷頁面...',
     projectOpened: '正在開啟專案頁面...',
