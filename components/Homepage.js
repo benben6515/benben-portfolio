@@ -11,7 +11,7 @@ import Testimonials from './Testimonials'
 import { BsTelephone, BsGithub } from 'react-icons/bs'
 import Chatbot from './Chatbot'
 import { AiOutlineMail, AiOutlineCopy } from 'react-icons/ai'
-import { copyToBoard } from '../helper'
+import { copyToBoard, yearsSince } from '../helper'
 import { BASE_URL } from '../config'
 
 const BackgroundEffect = dynamic(() => import('./BackgroundEffect'))
@@ -53,6 +53,14 @@ const CopyButton = styled.button`
   }
 `
 
+const CAREER_START = { year: 2021, month: 11 } // 王一設計到職
+const careerYears = yearsSince(CAREER_START.year, CAREER_START.month)
+
+// Position of the years-of-experience paragraph inside `aboutParagraphs` (same in both languages).
+// Its value depends on the clock, so the build-time HTML may differ from the client render;
+// suppressHydrationWarning below lets the client value win instead of re-rendering the whole page.
+const YEARS_PARAGRAPH_INDEX = 1
+
 const content = {
   en: {
     resumeLink: '/resume/en',
@@ -61,18 +69,25 @@ const content = {
     blogBtn: '👉 Check my Blog',
     qrCode: '/images/qr-code.png',
     aboutTitle: 'About me',
-    hashtags: '#Front-End🧙🏼 #Vim💫 #Reading📚',
+    hashtags: '#Front-End🧙🏼 #OpenCode🤖 #Vim💫 #Reading📚',
     aboutParagraphs: [
       'A passionate, continuously learning Front-End developer who was born in 1995. I love sharing technology and appreciate open-source culture. I have hands-on experience with two Front-End frameworks (React/Vue). I look forward to developing awesome products.',
+      `I have ${careerYears}+ years of development experience, mainly focused on the front-end with some back-end basics, and I use AI to keep development speed and quality in balance.`,
+      'I have worked on large 3D projects, built products from 0 to 1, and led the front-end team, solving specific web performance issues and improving page loading speed by 300%.',
+      <>
+        <b>Herdr + OpenCode, by the way.</b> My daily setup is Herdr App with OpenCode (an open-source AI coding agent), plus NeoVim (LazyVim) inside Herdr — treating AI as a teammate rather than a consultant, which makes me 30%+ faster than the average developer.
+      </>,
+      'In 2026 I completed a 30-day iThome Ironman series, "[ opencode ] open-source AI coding agent" (AI Engineering track), documenting this Agentic Development Environment (ADE) workflow in full.',
+      'I have a solid reading habit and keep my own reading list. Beyond reading, I enjoy trying different things, such as practicing bass and visiting cafés.',
     ],
     goals: [
-      'Short-term goal: Familiarize myself with the usage of Vim and increase my typing speed. These skills will follow me forever. If a worker wants to do a good job, he must first sharpen his tools. I currently use VS Code with the Vim plugin mainly for development tools.',
-      'Medium-term goal: Be a senior Front-End developer. I already know that Front-End is easy to learn but hard to master. Still, I keep learning and am on the way to becoming a senior Front-End developer. (I consider myself at this stage)',
+      'Short-term goal: keep polishing my ADE (Agentic Development Environment) — turning conventions, skills, subagents and automation into a repeatable process so my AI teammates produce more reliable output.',
+      'Medium-term goal: combine front-end expertise with AI-assisted workflows and become an engineer who can lead a team building with AI. Front-end is easy to learn but hard to master, and I am still on my way.',
       'Long-term goal: Be a "unicorn" developer. Not just limited to Front-End but also includes Back-End, Design, etc.',
     ],
     closing:
       'There are so many front-end developers, but very few are outstanding. If you think I am the candidate you are looking for, feel free to contact me.',
-    ps: 'ps. If you meet a developer with Vim, consider hire this guy!',
+    ps: 'ps. If you use Vim (NeoVim) as your daily development tool, hurry and get this guy on your team!',
     qrTip: 'Scan QR code to view on mobile',
     copyLink: 'Copy link',
     copied: 'Copied!',
@@ -84,23 +99,24 @@ const content = {
     blogBtn: '👉 查看部落格',
     qrCode: 'https://i.imgur.com/jYTOeTV.png',
     aboutTitle: 'About（關於我）',
-    hashtags: '#前端🧙🏼 #Vim💫 #閱讀📚',
+    hashtags: '#前端🧙🏼 #OpenCode🤖 #Vim💫 #閱讀📚',
     aboutParagraphs: [
       '1995 年生，是一位有熱情、不斷學習新技術、樂於分享的開發者，喜歡 Open source 文化，目前擁有前端框架（React/Vue）技術，期望能開發出讓人驚豔的作品。',
-      '擁有 4+ 年的開發經驗，主要專注在前端的領域，但後端也會一些基本，並能善用 AI 提升產能，取得開發進度與品質的平衡。',
-      '曾參與過大型 3D 專案開發、產品從 0 到 1 的實現、擔任過前端組長，解決特定的網頁效能問題，幫助網頁網入速度提了 300%。',
+      `擁有 ${careerYears}+ 年的開發經驗，主要專注在前端的領域，但後端也會一些基本，並能善用 AI 提升產能，取得開發進度與品質的平衡。`,
+      '曾參與過大型 3D 專案開發、產品從 0 到 1 的實現、擔任過前端組長，解決特定的網頁效能問題，幫助網頁載入速度提升 300%。',
       <>
-        <b>I use Vim, by the way.</b> 平時使用 vim 開發，是一種非常講求效率的工具，開發速度是其他開發者的 30% 以上。
+        <b>Herdr + OpenCode, by the way.</b> 目前的主力工具是 Herdr App 配 OpenCode（開源 AI coding agent），並在 Herdr 裡使用 NeoVim (LazyVim)——把 AI 當隊友而不是顧問，開發速度是其他開發者的 30% 以上。
       </>,
+      '2026 年在 iThome 鐵人賽 30 天完賽（AI Engineering 組），以「[ opencode ] 開源 AI coding agent」把這套 Agentic Development Environment（ADE）的工作流完整寫成系列文。',
       '有良好的閱讀習慣，有自己維護一份閱讀清單，除了閱讀之外，也喜歡嘗試各種活動，比如：練習 Bass、去咖啡廳。',
     ],
     goals: [
-      '短期目標：熱悉 Vim 與嘸蝦米的使用，這些都是能夠跟使用者一同成長的技能，工欲善其事，必先利其器，目前也是使用 VScode 搭配 Vim 插件做為開發主要工具。',
-      '中長目標：在 2 ~ 3 年內達到資深前端工程師的程度，前端是易學難精的職業，但仍然繼續前進中，正在成為資深前端的路上。（目前自認為在這個階段中）',
+      '短期目標：持續打磨自己的 ADE（Agentic Development Environment），把規範、Skills、subagent 與自動化整理成可複製的流程，讓 AI 隊友的輸出更穩定。',
+      '中長目標：把前端專業與 AI 協作工作流結合，成為能帶領團隊用 AI 開發的工程師。前端是易學難精的職業，但仍然繼續前進中。',
       '長期目標：成為獨角獸（Unicorn）開發者，不只局限於資深前端工程師，包含後端、設計等等。',
     ],
-    closing: '如果覺得我是您需要的人才，迎歡隨時與我聊聊。',
-    ps: 'ps. 如果您遇到了 Vim 的使用者，快把他招入團隊吧！',
+    closing: '如果覺得我是您需要的人才，歡迎隨時與我聊聊。',
+    ps: 'ps. 如果您使用 Vim(NeoVim) 作為日常開發的工具，快把他招入團隊吧！',
     qrTip: '掃瞄 QRcode 在手機上查看',
     copyLink: '複製連結',
     copied: '已複製！',
@@ -195,7 +211,9 @@ function Homepage({ data, lang = 'en' }) {
         <h3>{t.hashtags}</h3>
         <br />
         {t.aboutParagraphs.map((p, i) => (
-          <p key={i}>{p}</p>
+          <p key={i} suppressHydrationWarning={i === YEARS_PARAGRAPH_INDEX}>
+            {p}
+          </p>
         ))}
         <br />
         {t.goals.map((g, i) => (

@@ -6,7 +6,7 @@ function MyHead({ title }) {
     <Head>
       <title>{title}</title>
       <link rel="icon" href="/benben.svg" />
-      <meta name="keywords" content="web development, front end, programing" />
+      <meta name="keywords" content="web development, front end, programming, AI agent, OpenCode" />
     </Head>
   )
 }

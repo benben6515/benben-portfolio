@@ -22,7 +22,7 @@ const TypingText = styled.h1`
   }
 `
 
-const roles = ['> Sr. Front-end', '> Jr. Back-end', '> Jr. Full-stack']
+const roles = ['> Sr. Front-end', '> Agentic Dev', '> Jr. Full-stack']
 
 const useReducedMotion = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)

@@ -22,3 +22,9 @@ export const copyToBoard = (text) => {
     }
   })
 }
+
+// Full years elapsed since the given start month (month is 1-based)
+export const yearsSince = (year, month) => {
+  const now = new Date()
+  return now.getFullYear() - year - (now.getMonth() + 1 < month ? 1 : 0)
+}

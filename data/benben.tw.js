@@ -7,17 +7,27 @@ export const benben = {
   github: 'https://github.com/benben6515',
   blog: 'https://benben6515.github.io/blog/',
   about:
-    '你好！我是一個前端開發者，喜歡研究各種 Web 技術，目前沉浸在 Vue, React 的生態圈，有點小學習狂、工作狂，平時喜歡閱讀書藉、寫寫部落格，當然還有寫寫 code。',
+    '你好！我是一個前端開發者，喜歡研究各種 Web 技術，目前沉浸在 Vue, React 與 AI 協作開發（Herdr + OpenCode）的生態圈，有點小學習狂、工作狂，平時喜歡閱讀書籍、寫寫部落格，當然還有寫寫 code。',
   experience: [
+    {
+      name: '智穎智能 - 前端工程師',
+      time: '2026.01 ~ 至今 (在職中)',
+      description: `
+- 負責公司 AI 射出成型產品的前端開發，與後端、AI 團隊合作把模型數據轉成可操作的介面
+- 整合 LLM / Agent 功能到產品，參與 AI 功能從需求、設計到落地的過程
+- 以 Herdr App + OpenCode 建立 Agentic Development Environment（ADE），把規範、Skills、subagent 導入日常開發
+- 參與前端技術決策與 Code review
+`,
+    },
     {
       name: 'Classcipe - 前端組長',
       time: '2023.02 ~ 2025.08 (約 2.5 年)',
       description: `
-- 從 0 到 1 打造教育科技產品，並與印度 IB 證証的老師/務業合作
+- 從 0 到 1 打造教育科技產品，並與印度 IB 認證的老師／業者合作
 - 工作約一年後，升為前端組長，並帶領 2 ~ 3 位前端同事
-- 與後端規劃 Resful API、資料的 Model 來滿足業務上的需求
-- 新的專案採用 Vue3，部分舊的專案 Vue 2，並再時間允許下重構舊專案
-- 優化使用大量元件的頁面，載入速度提升 300%，例如：需要拖動排序的組件大量宣染照成畫面 loading/lag 的效能問題
+- 與後端規劃 RESTful API、資料的 Model 來滿足業務上的需求
+- 新的專案採用 Vue3，部分舊的專案 Vue 2，並在時間允許下重構舊專案
+- 優化使用大量元件的頁面，載入速度提升 300%，例如：需要拖動排序的組件大量渲染造成畫面 loading/lag 的效能問題
 `,
     },
     {
@@ -35,9 +45,9 @@ export const benben = {
       name: '王一設計 - 前端工程師',
       time: '2021.11 ~ 2022.02 (約 3 個月)',
       description: `
-- 使用 Vue 重 0 到 1 完成新專案
+- 使用 Vue 從 0 到 1 完成新專案
 - 獨立完成前端專案，為公司帶來超過百萬的收入（提升 10% 年營業額）
-- 快速解理專案，並加入支援
+- 快速理解專案，並加入支援
 - 導入 Tailwind CSS 快速開發前端
 - 維護數個 React, Vue 專案
 `,
@@ -50,7 +60,7 @@ export const benben = {
       description: `
 - 半年時間全職衝刺，完整前、後端學習計劃
 - 唯一 180 天無間斷繳交學習進度的學員
-- 深度學習同時廣度學習，期間還持繼自學，如：CS50、Udemy
+- 深度學習同時廣度學習，期間還持續自學，如：CS50、Udemy
 `,
     },
     {
@@ -63,6 +73,20 @@ export const benben = {
     },
   ],
   skills: {
+    AI: [
+      {
+        name: 'OpenCode',
+        description: '主力開發工具：開源的 terminal AI coding agent，2026 年以 30 篇鐵人賽系列文完整記錄',
+      },
+      {
+        name: 'Herdr App',
+        description: '用來執行多個 coding agent 的環境，可同時操作多個 agent、終端機與 NeoVim',
+      },
+      {
+        name: 'ADE (Agentic Development Environment)',
+        description: '把規範、Skills、subagent 與自動化整理成 AI 能遵循的開發環境',
+      },
+    ],
     HTMLandCSS: [
       {
         name: 'CSS 選取器 & 排版',
@@ -112,15 +136,12 @@ export const benben = {
     BackEnd: [
       {
         name: '後端 Framework(Node.js)',
-        description: '能夠使用 Node.js, Express 建立 Restful API server',
+        description: '能夠使用 Node.js, Express 建立 RESTful API server',
       },
       {
         name: 'Deploy 部署',
-        description: '在 AWS EC2, Netify, Heroku 等平台部署網站讓使用者看見',
+        description: '在 AWS EC2, Netlify, Heroku 等平台部署網站讓使用者看見',
       },
-    ],
-
-    Database: [
       {
         name: 'MySQL',
         description: '使用 MySQL 來儲存資料，並理解 SQL 與 noSQL 的差異',
@@ -134,7 +155,6 @@ export const benben = {
         description: '理解常見資安相關議題，並懂得如何在實作上防範',
       },
     ],
-
     other: [
       {
         name: 'Git',
@@ -142,7 +162,7 @@ export const benben = {
       },
       {
         name: 'IDE (NeoVim/Vim)',
-        description: '日常開發環境為 NeoVim (LazyVim)，加速編寫效率',
+        description: '在 Herdr 裡以 NeoVim (LazyVim) 作為編輯器，與 OpenCode 並行使用，加速編寫效率',
       },
     ],
   },

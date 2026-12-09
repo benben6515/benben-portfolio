@@ -2,7 +2,7 @@ import React from 'react'
 import styled from '@emotion/styled'
 import Link from 'next/link'
 import MyHead from './MyHead'
-import { SiJavascript, SiTypescript, SiHtml5, SiReact, SiVuedotjs, SiNodedotjs, SiNetlify, SiMysql, SiSequelize, SiVim, SiGit } from 'react-icons/si'
+import { SiJavascript, SiTypescript, SiHtml5, SiReact, SiVuedotjs, SiNodedotjs, SiNetlify, SiMysql, SiSequelize, SiVim, SiGit, SiOpencode } from 'react-icons/si'
 import { FaCss3Alt } from 'react-icons/fa'
 import { BsTelephone, BsGithub } from 'react-icons/bs'
 import { AiOutlineMail, AiOutlineRollback, AiOutlineCopy, AiOutlinePrinter } from 'react-icons/ai'
@@ -22,6 +22,8 @@ const labels = {
     personalBlogDesc: 'Record some note, reading experience .etc.',
     collabBlog: 'Collaborative blog',
     collabBlogDesc: 'Collaborative blog with Lidemy classmates.',
+    ironman: 'iThome Ironman: [ opencode ] open-source AI coding agent',
+    ironmanDesc: '2026 Ironman (AI Engineering track), 30 articles in 30 days, on my day-to-day workflow with OpenCode.',
     backToHome: 'Back to Home',
     toggleLang: 'Toggle Language (切換語言)',
     copyLink: 'Copy Link',
@@ -53,6 +55,8 @@ const labels = {
     personalBlogDesc: '記錄一些程式筆記、讀書心得的地方。',
     collabBlog: '共筆技術部落格',
     collabBlogDesc: '跟 Lidemy 學長姐們一起寫的共筆部落格。',
+    ironman: 'iThome 鐵人賽：[ opencode ] 開源 AI coding agent',
+    ironmanDesc: '2026 鐵人賽 AI Engineering 組，30 天完賽，記錄 OpenCode 的開發日常與工作流。',
     backToHome: '返回首頁',
     toggleLang: 'Toggle Language (切換語言)',
     copyLink: '複製連結',
@@ -219,6 +223,9 @@ const Information = styled.div`
 
 const ItemWrapper = styled.div`
   margin-bottom: 0.5rem;
+  @media print {
+    break-inside: avoid;
+  }
 `
 
 const ItemName = styled.p`
@@ -323,6 +330,19 @@ function ResumeProfile({ data, lang = 'en' }) {
         <Section>
           <SectionItem>
             <SubTitle>
+              AI / ADE
+              <SiOpencode />
+            </SubTitle>
+            {skills.AI.map((e) => (
+              <ItemWrapper key={e.name}>
+                <ItemName>{e.name}</ItemName>
+                <ItemDescription>{e.description}</ItemDescription>
+              </ItemWrapper>
+            ))}
+          </SectionItem>
+
+          <SectionItem>
+            <SubTitle>
               HTML/CSS
               <FaCss3Alt />
               <SiHtml5 />
@@ -368,22 +388,10 @@ function ResumeProfile({ data, lang = 'en' }) {
               BackEnd
               <SiNodedotjs />
               <SiNetlify />
-            </SubTitle>
-            {skills.BackEnd.map((e) => (
-              <ItemWrapper key={e.name}>
-                <ItemName>{e.name}</ItemName>
-                <ItemDescription>{e.description}</ItemDescription>
-              </ItemWrapper>
-            ))}
-          </SectionItem>
-
-          <SectionItem>
-            <SubTitle>
-              Database
               <SiMysql />
               <SiSequelize />
             </SubTitle>
-            {skills.Database.map((e) => (
+            {skills.BackEnd.map((e) => (
               <ItemWrapper key={e.name}>
                 <ItemName>{e.name}</ItemName>
                 <ItemDescription>{e.description}</ItemDescription>
@@ -492,6 +500,14 @@ function ResumeProfile({ data, lang = 'en' }) {
                 </a>
               </ItemName>
               <ItemDescription>{t.collabBlogDesc}</ItemDescription>
+            </ItemWrapper>
+            <ItemWrapper>
+              <ItemName>
+                <a href="https://ithelp.ithome.com.tw/users/20162883/ironman/9443" target="_blank">
+                  {t.ironman}
+                </a>
+              </ItemName>
+              <ItemDescription>{t.ironmanDesc}</ItemDescription>
             </ItemWrapper>
           </SectionItem>
         </Section>

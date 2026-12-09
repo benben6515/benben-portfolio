@@ -16,6 +16,7 @@ import {
   SiMysql,
   SiMongodb,
   SiGraphql,
+  SiOpencode,
 } from 'react-icons/si'
 import { FaCss3Alt } from 'react-icons/fa'
 
@@ -32,6 +33,7 @@ const skills = [
   { icon: SiGit, name: 'Git', color: '#F05032' },
   { icon: SiGithub, name: 'GitHub', color: '#fff' },
   { icon: SiVim, name: 'Vim', color: '#019733' },
+  { icon: SiOpencode, name: 'OpenCode', color: '#fff' },
   { icon: SiDocker, name: 'Docker', color: '#2496ED' },
   { icon: SiMysql, name: 'MySQL', color: '#4479A1' },
   { icon: SiMongodb, name: 'MongoDB', color: '#47A248' },
