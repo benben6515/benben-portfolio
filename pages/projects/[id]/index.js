@@ -22,12 +22,14 @@ const project = ({ project }) => {
               Demo
             </p>
           </a>
-          <a href={project.repo} target="_blank" rel="noopener noreferrer">
-            <p>
-              <SiGithub aria-hidden="true" />
-              GitHub
-            </p>
-          </a>
+          {project.repo ? (
+            <a href={project.repo} target="_blank" rel="noopener noreferrer">
+              <p>
+                <SiGithub aria-hidden="true" />
+                GitHub
+              </p>
+            </a>
+          ) : null}
         </LinksWrapper>
 
         <h3>使用技術：</h3>
