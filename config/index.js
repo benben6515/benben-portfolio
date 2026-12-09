@@ -8,3 +8,6 @@ export const CHAT_HISTORY_LIMIT = 16
 
 // Assistant replies come from max_tokens, so they can be longer than what a visitor types.
 export const CHAT_ASSISTANT_MAX_LENGTH = 8000
+
+// Canonical origin used by meta tags; keep public/robots.txt and public/sitemap.xml in sync with it.
+export const SITE_URL = 'https://benben-portfolio.vercel.app'

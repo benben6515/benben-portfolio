@@ -571,6 +571,9 @@ function Chatbot({ lang = 'en', streamMode = true }) {
   const streamingMessageRef = useRef(null)
   const messagesEndRef = useRef(null)
   const messagesContainerRef = useRef(null)
+  const inputRef = useRef(null)
+  const openedByUser = useRef(false)
+  const toggleButtonRef = useRef(null)
 
   const t = translations[lang]
   const commandHandlers = useCommandHandlers(lang, t, setMessages, setConversationHistory)
@@ -588,6 +591,18 @@ function Chatbot({ lang = 'en', streamMode = true }) {
       setMessages([{ text: t.welcome, type: 'system' }])
     }
   }, [])
+
+  // Focus the input only when the visitor re-opens the terminal, not on page load;
+  // when it closes, hand focus back to its toggle button instead of dropping it on <body>.
+  useEffect(() => {
+    if (isOpen) {
+      if (openedByUser.current) {
+        inputRef.current?.focus()
+      }
+    } else {
+      toggleButtonRef.current?.focus()
+    }
+  }, [isOpen])
 
   const handleCommand = async (command) => {
     const handler = commandHandlers[command]
@@ -784,7 +799,10 @@ function Chatbot({ lang = 'en', streamMode = true }) {
     }
   }
 
-  const toggleTerminal = () => setIsOpen((prev) => !prev)
+  const toggleTerminal = () => {
+    openedByUser.current = true
+    setIsOpen((prev) => !prev)
+  }
 
   const toggleHistory = () => setIsHistoryOpen((prev) => !prev)
 
@@ -792,7 +810,7 @@ function Chatbot({ lang = 'en', streamMode = true }) {
 
   if (!isOpen) {
     return (
-      <TerminalToggleButton onClick={toggleTerminal} aria-label="Open terminal">
+      <TerminalToggleButton ref={toggleButtonRef} onClick={toggleTerminal} aria-label="Open terminal">
         <BsTerminal />
         {lang === 'en' ? 'Terminal' : '終端機'}
       </TerminalToggleButton>
@@ -843,6 +861,7 @@ function Chatbot({ lang = 'en', streamMode = true }) {
       <TerminalInputArea>
         <span className="prompt">$</span>
         <TerminalInput
+          ref={inputRef}
           type="text"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
@@ -850,7 +869,6 @@ function Chatbot({ lang = 'en', streamMode = true }) {
           placeholder={t.placeholder}
           maxLength={CHAT_MESSAGE_MAX_LENGTH}
           disabled={isLoading}
-          autoFocus
         />
       </TerminalInputArea>
     </TerminalContainer>

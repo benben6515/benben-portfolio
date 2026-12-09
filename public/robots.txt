@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://benben-portfolio.vercel.app/sitemap.xml

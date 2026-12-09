@@ -28,6 +28,9 @@ const labels = {
     toggleLang: 'Toggle Language (切換語言)',
     copyLink: 'Copy Link',
     printResume: 'Print Resume',
+    pageTitle: "Benben's Resume | Front-End Engineer",
+    pageDescription:
+      'Resume of Benben (翁士育), front-end engineer: experience at Moldintel, Classcipe and more, skills (React / Vue, AI / ADE), projects and references.',
   },
   tw: {
     skills: (
@@ -61,6 +64,8 @@ const labels = {
     toggleLang: 'Toggle Language (切換語言)',
     copyLink: '複製連結',
     printResume: '列印履歷',
+    pageTitle: 'Benben 的履歷 | 前端工程師',
+    pageDescription: 'Benben（翁士育）的前端工程師履歷：智穎智能、Classcipe 等工作經歷、技能（React / Vue、AI / ADE）、專案與參考連結。',
   },
 }
 
@@ -106,7 +111,7 @@ const IconWrapper = styled.section`
   }
 `
 
-const IconItem = styled.a`
+const IconItem = styled.button`
   position: relative;
   width: 2.5rem;
   height: 2.5rem;
@@ -114,6 +119,10 @@ const IconItem = styled.a`
   place-items: center center;
   text-align: center;
   border-radius: 50%;
+  padding: 0;
+  border: none;
+  font: inherit;
+  color: inherit;
   background: #fafafa;
   box-shadow:
     1px 1px 5px rgba(0, 0, 0, 0.2),
@@ -286,26 +295,31 @@ function ResumeProfile({ data, lang = 'en' }) {
 
   return (
     <PageWrapper>
-      <MyHead title="Benben's Resume" />
+      <MyHead title={t.pageTitle} description={t.pageDescription} />
 
       <IconWrapper>
-        <IconItem as={Link} href="/" data-tooltip={t.backToHome}>
+        <IconItem as={Link} href="/" aria-label={t.backToHome} data-tooltip={t.backToHome}>
           <AiOutlineRollback />
         </IconItem>
-        <IconItem as={Link} href={toggleLangHref} data-tooltip={t.toggleLang}>
+        <IconItem as={Link} href={toggleLangHref} aria-label={t.toggleLang} data-tooltip={t.toggleLang}>
           <IoLanguageOutline />
         </IconItem>
-        <IconItem onClick={() => copyToBoard(window.location.href).catch((err) => console.error('Failed to copy:', err))} data-tooltip={t.copyLink}>
+        <IconItem
+          onClick={() => copyToBoard(window.location.href).catch((err) => console.error('Failed to copy:', err))}
+          type="button"
+          aria-label={t.copyLink}
+          data-tooltip={t.copyLink}
+        >
           <AiOutlineCopy />
         </IconItem>
-        <IconItem onClick={() => print()} data-tooltip={t.printResume}>
+        <IconItem onClick={() => print()} type="button" aria-label={t.printResume} data-tooltip={t.printResume}>
           <AiOutlinePrinter />
         </IconItem>
       </IconWrapper>
 
       <ProfileWrapper>
         <InformationWrapper>
-          <img src={data.avatar} />
+          <img src={data.avatar} alt={lang === 'en' ? "Benben's avatar" : 'Benben 的大頭照'} />
           <Information>
             <Title>
               {data.englishName}
@@ -319,7 +333,7 @@ function ResumeProfile({ data, lang = 'en' }) {
             <a href="mailto:z2266109@gmail.com">
               <AiOutlineMail /> {data.email}
             </a>
-            <a href={data.github} target="_blank">
+            <a href={data.github} target="_blank" rel="noopener noreferrer">
               <p>
                 <BsGithub value={{ color: '#333', size: '1.25rem' }} /> {data.github.slice(-10)}
               </p>
@@ -489,7 +503,7 @@ function ResumeProfile({ data, lang = 'en' }) {
             <SubTitle>{t.blogs}</SubTitle>
             <ItemWrapper>
               <ItemName>
-                <a href="https://benben.me" target="_blank">
+                <a href="https://benben.me" target="_blank" rel="noopener noreferrer">
                   {t.personalBlog}
                 </a>
               </ItemName>
@@ -497,7 +511,7 @@ function ResumeProfile({ data, lang = 'en' }) {
             </ItemWrapper>
             <ItemWrapper>
               <ItemName>
-                <a href="https://blog.errorbaker.tw/" target="_blank">
+                <a href="https://blog.errorbaker.tw/" target="_blank" rel="noopener noreferrer">
                   {t.collabBlog}
                 </a>
               </ItemName>
@@ -505,7 +519,7 @@ function ResumeProfile({ data, lang = 'en' }) {
             </ItemWrapper>
             <ItemWrapper>
               <ItemName>
-                <a href="https://ithelp.ithome.com.tw/users/20162883/ironman/9443" target="_blank">
+                <a href="https://ithelp.ithome.com.tw/users/20162883/ironman/9443" target="_blank" rel="noopener noreferrer">
                   {t.ironman}
                 </a>
               </ItemName>

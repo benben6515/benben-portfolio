@@ -9,20 +9,20 @@ import { SingleProjectWrapper, LinksWrapper, StackWrapper } from '../../../share
 const project = ({ project }) => {
   return (
     <>
-      <MyHead title={`Benben's Project ${project.id}`} />
+      <MyHead title={`${project.title} | Benben 的作品集`} description={project.description} />
 
       <SingleProjectWrapper>
         <h2>{project.title}</h2>
         <ProjectMedia image={project.image} video={project.video} width={project.imageWidth} height={project.imageHeight} alt={project.title} />
 
         <LinksWrapper>
-          <a href={project.demo} target="_blank">
+          <a href={project.demo} target="_blank" rel="noopener noreferrer">
             <p>
               <MdWebAsset />
               Demo
             </p>
           </a>
-          <a href={project.repo} target="_blank">
+          <a href={project.repo} target="_blank" rel="noopener noreferrer">
             <p>
               <SiGithub />
               GitHub

@@ -28,3 +28,8 @@ export const yearsSince = (year, month) => {
   const now = new Date()
   return now.getFullYear() - year - (now.getMonth() + 1 < month ? 1 : 0)
 }
+
+// Routes rendered in English; every other route is Traditional Chinese.
+const ENGLISH_ROUTES = ['/', '/resume/en']
+
+export const langForRoute = (pathname) => (ENGLISH_ROUTES.includes(pathname) ? 'en' : 'zh-Hant-TW')

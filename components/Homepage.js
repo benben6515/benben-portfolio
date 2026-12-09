@@ -62,6 +62,8 @@ const YEARS_PARAGRAPH_INDEX = 1
 
 const content = {
   en: {
+    pageTitle: 'Benben | Front-End Engineer (React / Vue · AI / ADE)',
+    pageDescription: 'Benben (翁士育), front-end engineer from Taiwan. React / Vue, AI-assisted development with Herdr + OpenCode. Portfolio, resume and projects.',
     resumeLink: '/resume/en',
     resumeBtn: '👉 Check my Resume',
     projectsBtn: '👉 Check my Projects',
@@ -92,6 +94,8 @@ const content = {
     copied: 'Copied!',
   },
   tw: {
+    pageTitle: 'Benben | 前端工程師（React / Vue · AI / ADE）',
+    pageDescription: 'Benben（翁士育），台灣前端工程師。擅長 React / Vue，以 Herdr + OpenCode 打造 AI 協作開發流程（ADE）。作品集、履歷與專案介紹。',
     resumeLink: '/resume/tw',
     resumeBtn: '👉 查看履歷',
     projectsBtn: '👉 查看作品集',
@@ -141,7 +145,7 @@ function Homepage({ data, lang = 'en' }) {
     <>
       <BackgroundEffect />
 
-      <MyHead title="Benben" />
+      <MyHead title={t.pageTitle} description={t.pageDescription} />
 
       <SectionWrapper>
         <HomepageTitle>
@@ -154,7 +158,7 @@ function Homepage({ data, lang = 'en' }) {
         </HomepageTitle>
         <TypingEffect />
         <Card>
-          <img className="img" src={data.avatar} />
+          <img className="img" src={data.avatar} alt={lang === 'en' ? "Benben's avatar" : 'Benben 的大頭照'} />
           <CardInfo>
             <h3>
               {data.englishName}
@@ -166,7 +170,7 @@ function Homepage({ data, lang = 'en' }) {
             <a href="mailto:z2266109@gmail.com">
               <AiOutlineMail /> {data.email}
             </a>
-            <a href={data.github} target="_blank">
+            <a href={data.github} target="_blank" rel="noopener noreferrer">
               <p>
                 <BsGithub /> {data.github.slice(-10)}
               </p>
@@ -197,7 +201,7 @@ function Homepage({ data, lang = 'en' }) {
 
       <AboutMe>
         <QrSection>
-          <img src={t.qrCode} width={150} alt="qrCode" />
+          <img src={t.qrCode} width={150} height={150} alt="QR code" loading="lazy" />
           <QrInfo>
             <h4>{t.qrTip}</h4>
             <CopyButton onClick={handleCopy}>
