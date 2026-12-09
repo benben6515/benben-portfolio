@@ -5,7 +5,7 @@ const testimonials = [
   {
     avatar: '/images/person/classcipe-logo.png',
     name: 'Xavier Xue',
-    title: 'Diretor @ Classcipe',
+    title: 'Director @ Classcipe',
     description: 'He demonstrated outstanding performance during employment period with no adverse records.',
   },
   {
