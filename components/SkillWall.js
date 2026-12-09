@@ -124,7 +124,7 @@ function SkillWall() {
       <Track>
         {duplicatedSkills.map((skill, index) => (
           <SkillItem key={index} hoverColor={skill.color}>
-            <skill.icon />
+            <skill.icon aria-hidden="true" />
             <span>{skill.name}</span>
           </SkillItem>
         ))}

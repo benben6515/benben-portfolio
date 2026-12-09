@@ -165,14 +165,14 @@ function Homepage({ data, lang = 'en' }) {
               <span>（{data.name}）</span>
             </h3>
             <p>
-              <BsTelephone /> {data.phone}
+              <BsTelephone aria-hidden="true" /> {data.phone}
             </p>
             <a href="mailto:z2266109@gmail.com">
-              <AiOutlineMail /> {data.email}
+              <AiOutlineMail aria-hidden="true" /> {data.email}
             </a>
             <a href={data.github} target="_blank" rel="noopener noreferrer">
               <p>
-                <BsGithub /> {data.github.slice(-10)}
+                <BsGithub aria-hidden="true" /> {data.github.slice(-10)}
               </p>
             </a>
           </CardInfo>
@@ -205,7 +205,7 @@ function Homepage({ data, lang = 'en' }) {
           <QrInfo>
             <h4>{t.qrTip}</h4>
             <CopyButton onClick={handleCopy}>
-              <AiOutlineCopy />
+              <AiOutlineCopy aria-hidden="true" />
               {copied ? t.copied : t.copyLink}
             </CopyButton>
           </QrInfo>

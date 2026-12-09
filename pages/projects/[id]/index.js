@@ -18,13 +18,13 @@ const project = ({ project }) => {
         <LinksWrapper>
           <a href={project.demo} target="_blank" rel="noopener noreferrer">
             <p>
-              <MdWebAsset />
+              <MdWebAsset aria-hidden="true" />
               Demo
             </p>
           </a>
           <a href={project.repo} target="_blank" rel="noopener noreferrer">
             <p>
-              <SiGithub />
+              <SiGithub aria-hidden="true" />
               GitHub
             </p>
           </a>

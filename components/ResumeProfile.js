@@ -299,10 +299,10 @@ function ResumeProfile({ data, lang = 'en' }) {
 
       <IconWrapper>
         <IconItem as={Link} href="/" aria-label={t.backToHome} data-tooltip={t.backToHome}>
-          <AiOutlineRollback />
+          <AiOutlineRollback aria-hidden="true" />
         </IconItem>
         <IconItem as={Link} href={toggleLangHref} aria-label={t.toggleLang} data-tooltip={t.toggleLang}>
-          <IoLanguageOutline />
+          <IoLanguageOutline aria-hidden="true" />
         </IconItem>
         <IconItem
           onClick={() => copyToBoard(window.location.href).catch((err) => console.error('Failed to copy:', err))}
@@ -310,10 +310,10 @@ function ResumeProfile({ data, lang = 'en' }) {
           aria-label={t.copyLink}
           data-tooltip={t.copyLink}
         >
-          <AiOutlineCopy />
+          <AiOutlineCopy aria-hidden="true" />
         </IconItem>
         <IconItem onClick={() => print()} type="button" aria-label={t.printResume} data-tooltip={t.printResume}>
-          <AiOutlinePrinter />
+          <AiOutlinePrinter aria-hidden="true" />
         </IconItem>
       </IconWrapper>
 
@@ -327,15 +327,15 @@ function ResumeProfile({ data, lang = 'en' }) {
             </Title>
             <p>{data.about}</p>
             <p>
-              <BsTelephone />
+              <BsTelephone aria-hidden="true" />
               {data.phone}
             </p>
             <a href="mailto:z2266109@gmail.com">
-              <AiOutlineMail /> {data.email}
+              <AiOutlineMail aria-hidden="true" /> {data.email}
             </a>
             <a href={data.github} target="_blank" rel="noopener noreferrer">
               <p>
-                <BsGithub value={{ color: '#333', size: '1.25rem' }} /> {data.github.slice(-10)}
+                <BsGithub value={{ color: '#333', size: '1.25rem' }} aria-hidden="true" /> {data.github.slice(-10)}
               </p>
             </a>
           </Information>
@@ -347,7 +347,7 @@ function ResumeProfile({ data, lang = 'en' }) {
           <SectionItem>
             <SubTitle>
               AI / ADE
-              <SiOpencode />
+              <SiOpencode aria-hidden="true" />
             </SubTitle>
             {skills.AI.map((e) => (
               <ItemWrapper key={e.name}>
@@ -360,8 +360,8 @@ function ResumeProfile({ data, lang = 'en' }) {
           <SectionItem>
             <SubTitle>
               HTML/CSS
-              <FaCss3Alt />
-              <SiHtml5 />
+              <FaCss3Alt aria-hidden="true" />
+              <SiHtml5 aria-hidden="true" />
             </SubTitle>
             {skills.HTMLandCSS.map((e) => (
               <ItemWrapper key={e.name}>
@@ -374,8 +374,8 @@ function ResumeProfile({ data, lang = 'en' }) {
           <SectionItem>
             <SubTitle>
               JavaScript
-              <SiJavascript />
-              <SiTypescript />
+              <SiJavascript aria-hidden="true" />
+              <SiTypescript aria-hidden="true" />
             </SubTitle>
             {skills.JavaScript.map((e) => (
               <ItemWrapper key={e.name}>
@@ -388,8 +388,8 @@ function ResumeProfile({ data, lang = 'en' }) {
           <SectionItem>
             <SubTitle>
               Framework
-              <SiReact />
-              <SiVuedotjs />
+              <SiReact aria-hidden="true" />
+              <SiVuedotjs aria-hidden="true" />
             </SubTitle>
             {skills.Framework.map((e) => (
               <ItemWrapper key={e.name}>
@@ -402,10 +402,10 @@ function ResumeProfile({ data, lang = 'en' }) {
           <SectionItem>
             <SubTitle>
               BackEnd
-              <SiNodedotjs />
-              <SiNetlify />
-              <SiMysql />
-              <SiSequelize />
+              <SiNodedotjs aria-hidden="true" />
+              <SiNetlify aria-hidden="true" />
+              <SiMysql aria-hidden="true" />
+              <SiSequelize aria-hidden="true" />
             </SubTitle>
             {skills.BackEnd.map((e) => (
               <ItemWrapper key={e.name}>
@@ -418,8 +418,8 @@ function ResumeProfile({ data, lang = 'en' }) {
           <SectionItem>
             <SubTitle>
               IDE/Tools
-              <SiGit />
-              <SiVim />
+              <SiGit aria-hidden="true" />
+              <SiVim aria-hidden="true" />
             </SubTitle>
             {skills.other.map((e) => (
               <ItemWrapper key={e.name}>

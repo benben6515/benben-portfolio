@@ -811,7 +811,7 @@ function Chatbot({ lang = 'en', streamMode = true }) {
   if (!isOpen) {
     return (
       <TerminalToggleButton ref={toggleButtonRef} onClick={toggleTerminal} aria-label="Open terminal">
-        <BsTerminal />
+        <BsTerminal aria-hidden="true" />
         {lang === 'en' ? 'Terminal' : '終端機'}
       </TerminalToggleButton>
     )
@@ -821,15 +821,15 @@ function Chatbot({ lang = 'en', streamMode = true }) {
     <TerminalContainer>
       <TerminalHeader>
         <div className="title">
-          <BsTerminal />
+          <BsTerminal aria-hidden="true" />
           <span>benben@portfolio:~</span>
         </div>
         <div className="controls">
           <button onClick={toggleHistory} aria-label={isHistoryOpen ? 'Minimize' : 'Maximize'}>
-            <BsDash />
+            <BsDash aria-hidden="true" />
           </button>
           <button onClick={closeTerminal} aria-label="Close">
-            <BsX />
+            <BsX aria-hidden="true" />
           </button>
         </div>
       </TerminalHeader>
