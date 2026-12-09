@@ -35,6 +35,12 @@ injectGlobal`
     background-attachment: fixed;
     overflow-x: hidden;
   }
+  @media print {
+    body {
+      /* bg.webp cannot be embedded as-is, so printing it inflates a saved PDF several times over. */
+      background: none;
+    }
+  }
   a {
     text-decoration: none;
     cursor: pointer;
