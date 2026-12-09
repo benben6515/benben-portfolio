@@ -25,6 +25,7 @@ const testimonials = [
 ]
 
 const Section = styled.section`
+  box-sizing: border-box; /* width: 100% plus padding used to push phones to a wider layout viewport */
   width: 100%;
   padding: 3rem 1rem;
   background: rgba(0, 0, 0, 0.5);

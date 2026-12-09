@@ -7,6 +7,7 @@ function MyHead({ title, description }) {
     <Head>
       <title>{title}</title>
       <link rel="icon" href="/benben.svg" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="keywords" content="web development, front end, programming, AI agent, OpenCode" />
       {description && (
         <>

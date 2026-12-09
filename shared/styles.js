@@ -145,6 +145,14 @@ export const StyledNavbar = styled.nav`
       color: #333;
     }
   }
+  /* Phones: the four links and the logo do not fit side by side at the desktop sizes. */
+  @media screen and (max-width: 480px) {
+    grid-template-columns: 3rem auto;
+    .buttons a {
+      padding: 1rem 0.4rem;
+      font-size: 0.9rem;
+    }
+  }
   h2 {
     color: #fff;
   }
@@ -388,6 +396,7 @@ export const AboutMe = styled.div`
   display: flex;
   flex-direction: column;
   width: clamp(20rem, 80%, 60rem);
+  max-width: calc(100% - 4rem); /* content-box: keeps the 2rem padding inside narrow screens */
   color: rgba(255, 255, 255, 0.8);
   margin: 2rem auto 3rem;
   gap: 1rem;
