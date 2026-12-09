@@ -2,7 +2,10 @@ export const projects = [
   {
     id: '1',
     title: 'React/Redux Blog',
-    image: '/images/projects/project-1.gif',
+    image: '/images/projects/project-1.webp', // poster / fallback
+    video: '/images/projects/project-1.mp4',
+    imageWidth: 800,
+    imageHeight: 800,
     demo: 'https://benben6515.github.io/redux-blog/',
     repo: 'https://github.com/benben6515/redux-blog',
     description: '使用 Redux toolkit 做的 Blog，可以新增、修改、刪除文章，並有會員系統可以註冊、登入。',
@@ -26,7 +29,10 @@ export const projects = [
   {
     id: '2',
     title: 'React/Redux Todo List',
-    image: '/images/projects/project-2.gif',
+    image: '/images/projects/project-2.webp', // poster / fallback
+    video: '/images/projects/project-2.mp4',
+    imageWidth: 800,
+    imageHeight: 800,
     demo: 'https://benben6515.github.io/redux-todo/',
     repo: 'https://github.com/benben6515/redux-todo',
     description: '這是一個使用 Redux toolkit 做的 Todo List，可以新增、修改、刪除。',
@@ -47,7 +53,10 @@ export const projects = [
   {
     id: '3',
     title: 'React Gobang',
-    image: '/images/projects/project-3.gif',
+    image: '/images/projects/project-3.webp', // poster / fallback
+    video: '/images/projects/project-3.mp4',
+    imageWidth: 600,
+    imageHeight: 600,
     demo: 'https://benben6515.github.io/react-gobang/',
     repo: 'https://github.com/benben6515/react-gobang',
     description: 'React 五子棋，會隨著當前玩家變色，也可以反回步數，跟重播下棋過程。',
@@ -68,7 +77,10 @@ export const projects = [
   {
     id: '4',
     title: 'Express/Sequelize Lottery',
-    image: '/images/projects/project-4.gif',
+    image: '/images/projects/project-4.webp', // poster / fallback
+    video: '/images/projects/project-4.mp4',
+    imageWidth: 600,
+    imageHeight: 600,
     demo: 'https://limitless-reef-07762.herokuapp.com/',
     repo: 'https://limitless-reef-07762.herokuapp.com/',
     description: '使用 Express 跟 Sequelize 做的抽獎器，可以抽獎並設定獎品名稱跟中獎機率。',
@@ -89,7 +101,10 @@ export const projects = [
   {
     id: '5',
     title: 'Live Chat',
-    image: '/images/projects/project-5.gif',
+    image: '/images/projects/project-5.webp', // poster / fallback
+    video: '/images/projects/project-5.mp4',
+    imageWidth: 600,
+    imageHeight: 600,
     demo: 'https://chat.benben.me/',
     repo: 'https://github.com/benben6515/live-chat',
     description: '使用 React, Socket.io 跟 Tailwind 打造的即時聊天應用程式。',
@@ -113,7 +128,10 @@ export const projects = [
   {
     id: '6',
     title: 'Notion progress bar',
-    image: '/images/projects/project-6.gif',
+    image: '/images/projects/project-6.webp', // poster / fallback
+    video: '/images/projects/project-6.mp4',
+    imageWidth: 600,
+    imageHeight: 600,
     demo: 'https://progress-maker.benben.me',
     repo: 'https://github.com/benben6515/notion-tool',
     description: '使用 React, Tailwind 做的 Notion 進度條生成器',
@@ -137,7 +155,10 @@ export const projects = [
   {
     id: '7',
     title: '嘸蝦米 - 兩字練習器',
-    image: '/images/projects/project-7.gif',
+    image: '/images/projects/project-7.webp', // poster / fallback
+    video: '/images/projects/project-7.mp4',
+    imageWidth: 800,
+    imageHeight: 800,
     demo: 'https://dev.benben.me/learn-two-code-word',
     repo: '',
     description: '使用 Vue, Vite 與 AI 工具協作完成的小專案',
@@ -158,7 +179,10 @@ export const projects = [
   {
     id: '8',
     title: '迷宮演算法視覺化',
-    image: '/images/projects/project-8.gif',
+    image: '/images/projects/project-8.webp', // poster / fallback
+    video: '/images/projects/project-8.mp4',
+    imageWidth: 800,
+    imageHeight: 800,
     demo: 'https://dev.benben.me/pathfinding',
     repo: '',
     description: '使用 Vue, Vite 打造的小專案',

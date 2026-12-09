@@ -2,6 +2,7 @@ import React from 'react'
 import styled from '@emotion/styled'
 import Link from 'next/link'
 import MyHead from './MyHead'
+import ProjectMedia from './ProjectMedia'
 import { SiJavascript, SiTypescript, SiHtml5, SiReact, SiVuedotjs, SiNodedotjs, SiNetlify, SiMysql, SiSequelize, SiVim, SiGit, SiOpencode } from 'react-icons/si'
 import { FaCss3Alt } from 'react-icons/fa'
 import { BsTelephone, BsGithub } from 'react-icons/bs'
@@ -254,8 +255,10 @@ const ProjectWrapper = styled.div`
   flex-wrap: wrap;
   gap: 2rem;
   width: 100%;
-  img {
+  img,
+  video {
     width: clamp(300px, 70%, 500px);
+    height: auto;
     object-fit: contain;
   }
 `
@@ -449,7 +452,7 @@ function ResumeProfile({ data, lang = 'en' }) {
                   </ItemWrapper>
                 ))}
               </ProjectItem>
-              <img src={project.image} />
+              <ProjectMedia image={project.image} video={project.video} width={project.imageWidth} height={project.imageHeight} alt={project.name} />
             </ProjectWrapper>
           ))}
         </Section>

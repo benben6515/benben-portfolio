@@ -1,7 +1,7 @@
 export const benben = {
   name: '翁士育',
   englishName: 'Benben',
-  avatar: '/images/avatar.png',
+  avatar: '/images/avatar.webp',
   phone: '(+886) 903106743',
   email: 'z2266109',
   github: 'https://github.com/benben6515',
@@ -194,7 +194,10 @@ export const benben = {
       name: 'Classcipe',
       demo: 'https://classcipe.com/v2/',
       repo: 'https://classcipe.com/v2/',
-      image: '/images/projects/large-project-4.gif',
+      image: '/images/projects/large-project-4.webp', // poster / fallback
+      video: '/images/projects/large-project-4.mp4',
+      imageWidth: 400,
+      imageHeight: 320,
       youtube: 'https://www.youtube.com/@classcipe',
       details: [
         {
@@ -235,7 +238,10 @@ export const benben = {
       demo: 'https://industry.gigabyte.com',
       repo: '',
       youtube: 'https://www.youtube.com/channel/UCM_VXTttz39aJwPM2oBrIzQ',
-      image: '/images/projects/large-project-2.gif',
+      image: '/images/projects/large-project-2.webp', // poster / fallback
+      video: '/images/projects/large-project-2.mp4',
+      imageWidth: 1000,
+      imageHeight: 564,
       record: '',
       details: [
         {
@@ -259,7 +265,10 @@ export const benben = {
       demo: 'https://apec2021-rec-renewable-energy.com/event',
       repo: '',
       youtube: 'https://www.youtube.com/watch?v=u6AwnvPZ_6s',
-      image: '/images/projects/large-project-3.gif',
+      image: '/images/projects/large-project-3.webp', // poster / fallback
+      video: '/images/projects/large-project-3.mp4',
+      imageWidth: 800,
+      imageHeight: 600,
       record: '',
       details: [
         {

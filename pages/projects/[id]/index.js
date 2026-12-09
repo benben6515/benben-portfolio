@@ -1,6 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 import MyHead from '../../../components/MyHead'
+import ProjectMedia from '../../../components/ProjectMedia'
 import { SiGithub } from 'react-icons/si'
 import { MdWebAsset } from 'react-icons/md'
 import { SingleProjectWrapper, LinksWrapper, StackWrapper } from '../../../shared/styles'
@@ -12,7 +13,7 @@ const project = ({ project }) => {
 
       <SingleProjectWrapper>
         <h2>{project.title}</h2>
-        <img src={project.image} />
+        <ProjectMedia image={project.image} video={project.video} width={project.imageWidth} height={project.imageHeight} alt={project.title} />
 
         <LinksWrapper>
           <a href={project.demo} target="_blank">

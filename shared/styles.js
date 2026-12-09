@@ -6,18 +6,19 @@ const font = 'https://fonts.gstatic.com/s/reeniebeanie/v16/z7NSdR76eDkaJKZJFkkju
 injectGlobal`
   @font-face {
     font-family: 'Reenie Beanie';
-    src: url(${font}) format('truetype');
+    src: url(${font}) format('woff2');
+    font-display: swap;
   }
   @font-face {
     font-family: 'FiraCode Nerd Font';
-    src: url('/fonts/FiraCode/FiraCodeNerdFont-Regular.ttf') format('truetype');
+    src: url('/fonts/FiraCode/FiraCodeNerdFont-Regular.woff2') format('woff2');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
   }
   @font-face {
     font-family: 'FiraCode Nerd Font';
-    src: url('/fonts/FiraCode/FiraCodeNerdFont-Bold.ttf') format('truetype');
+    src: url('/fonts/FiraCode/FiraCodeNerdFont-Bold.woff2') format('woff2');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -28,7 +29,7 @@ injectGlobal`
   }
   body {
     font-family: 'FiraCode Nerd Font', '微軟正黑體';
-    background: url('/assets/bg.jpg');
+    background: url('/assets/bg.webp');
     background-position: center center;
     background-size: cover;
     background-attachment: fixed;
@@ -426,14 +427,16 @@ export const StyledProjectItem = styled.div`
     z-index: 1;
     transition: 0.3s 0.2s;
   }
-  img {
+  img,
+  video {
     width: 20rem;
     height: 20rem;
     object-fit: cover;
     transition: 0.4s;
     vertical-align: bottom;
   }
-  &:hover img {
+  &:hover img,
+  &:hover video {
     filter: brightness(0.4) blur(6px);
   }
   &:hover p {
@@ -459,8 +462,10 @@ export const SingleProjectWrapper = styled.div`
   padding: 1rem 2rem 2rem;
   margin: 2rem auto;
   background: rgba(255, 255, 255, 0.9);
-  img {
+  img,
+  video {
     width: clamp(300px, 80%, 600px);
+    height: auto;
     object-fit: contain;
   }
   h3 {
