@@ -1,4 +1,4 @@
-import { CHAT_API_URL, CHAT_API_KEY, CHAT_MODEL } from '../../config'
+import { CHAT_API_URL, CHAT_API_KEY, CHAT_MODEL, CHAT_MESSAGE_MAX_LENGTH, CHAT_HISTORY_LIMIT, CHAT_ASSISTANT_MAX_LENGTH } from '../../config'
 
 export default async function handler(req, res) {
   // Only allow POST requests
@@ -6,11 +6,33 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const { message, lang = 'en', history = [], stream = false } = req.body
+  const body = req.body ?? {}
+  const { message, lang = 'en', history = [] } = body
+  const stream = body.stream === true
 
   // Validate request
-  if (!message || typeof message !== 'string') {
+  if (typeof message !== 'string' || !message.trim()) {
     return res.status(400).json({ error: 'Message is required' })
+  }
+  if (message.length > CHAT_MESSAGE_MAX_LENGTH) {
+    return res.status(400).json({ error: 'Message is too long' })
+  }
+  const isHistoryValid =
+    Array.isArray(history) &&
+    history.length <= CHAT_HISTORY_LIMIT &&
+    history.every(
+      (entry) =>
+        entry !== null &&
+        typeof entry === 'object' &&
+        (entry.role === 'user' || entry.role === 'assistant') &&
+        typeof entry.content === 'string' &&
+        entry.content.length <= (entry.role === 'user' ? CHAT_MESSAGE_MAX_LENGTH : CHAT_ASSISTANT_MAX_LENGTH)
+    )
+  if (!isHistoryValid) {
+    return res.status(400).json({ error: 'Invalid history' })
+  }
+  if (lang !== 'en' && lang !== 'tw') {
+    return res.status(400).json({ error: 'Invalid lang' })
   }
 
   // Check if API is configured
@@ -30,7 +52,7 @@ Answer in a friendly, professional tone.
 Please use English to answer questions.`
 
     // Build messages array with history
-    const messages = [{ role: 'system', content: systemPrompt }, ...history, { role: 'user', content: message }]
+    const messages = [{ role: 'system', content: systemPrompt }, ...history.map(({ role, content }) => ({ role, content })), { role: 'user', content: message }]
 
     // Handle streaming mode
     if (stream) {
@@ -49,6 +71,7 @@ Please use English to answer questions.`
         },
         body: JSON.stringify({
           model: CHAT_MODEL,
+          max_tokens: 1024,
           messages,
           stream: true,
         }),
@@ -69,8 +92,9 @@ Please use English to answer questions.`
         const reader = response.body.getReader()
         const decoder = new TextDecoder()
         let buffer = ''
+        let streamFailed = false
 
-        while (true) {
+        while (!streamFailed) {
           const { done, value } = await reader.read()
           if (done) break
 
@@ -97,6 +121,11 @@ Please use English to answer questions.`
               if (content) {
                 // Forward the content chunk to client
                 res.write(`data: ${JSON.stringify({ content })}\n\n`)
+              } else if (data.error) {
+                // GLM can report an error inside a 200 response
+                console.error('GLM stream error:', data.error)
+                streamFailed = true
+                break
               }
             } catch (parseError) {
               console.error('Error parsing SSE data:', parseError, dataStr)
@@ -104,8 +133,13 @@ Please use English to answer questions.`
           }
         }
 
-        // Send final done signal
-        res.write('data: [DONE]\n\n')
+        if (streamFailed) {
+          res.write(`data: ${JSON.stringify({ error: 'Stream interrupted' })}\n\n`)
+          res.write('data: [DONE]\n\n')
+        } else {
+          // Send final done signal
+          res.write('data: [DONE]\n\n')
+        }
       } catch (streamError) {
         console.error('Stream processing error:', streamError)
         res.write(`data: ${JSON.stringify({ error: 'Stream interrupted' })}\n\n`)
@@ -126,6 +160,7 @@ Please use English to answer questions.`
       },
       body: JSON.stringify({
         model: CHAT_MODEL,
+        max_tokens: 1024,
         messages,
         stream: false,
       }),

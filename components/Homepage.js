@@ -12,7 +12,6 @@ import { BsTelephone, BsGithub } from 'react-icons/bs'
 import Chatbot from './Chatbot'
 import { AiOutlineMail, AiOutlineCopy } from 'react-icons/ai'
 import { copyToBoard, yearsSince } from '../helper'
-import { BASE_URL } from '../config'
 
 const BackgroundEffect = dynamic(() => import('./BackgroundEffect'))
 
@@ -128,7 +127,7 @@ function Homepage({ data, lang = 'en' }) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = () => {
-    copyToBoard(BASE_URL)
+    copyToBoard(window.location.href)
       .then(() => {
         setCopied(true)
         setTimeout(() => setCopied(false), 2000)

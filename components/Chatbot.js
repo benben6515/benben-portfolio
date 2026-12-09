@@ -5,7 +5,7 @@ import { BsTerminal, BsX, BsDash } from 'react-icons/bs'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { copyToBoard } from '../helper'
-import { BASE_URL } from '../config'
+import { CHAT_HISTORY_LIMIT, CHAT_MESSAGE_MAX_LENGTH } from '../config'
 import { benben as benbenEn } from '../data/benben.en'
 import { benben as benbenTw } from '../data/benben.tw'
 
@@ -514,7 +514,7 @@ const useCommandHandlers = (lang, t, setMessages, setConversationHistory) => {
 
   const handleCopy = async () => {
     try {
-      await copyToBoard(BASE_URL || window.location.href)
+      await copyToBoard(window.location.href)
       return { type: 'success', text: t.copied }
     } catch (err) {
       return { type: 'error', text: lang === 'en' ? 'Failed to copy URL.' : '複製 URL 失敗。' }
@@ -589,7 +589,7 @@ function Chatbot({ lang = 'en', streamMode = true }) {
     }
   }, [])
 
-  const handleCommand = (command) => {
+  const handleCommand = async (command) => {
     const handler = commandHandlers[command]
     if (handler) {
       return handler()
@@ -606,7 +606,7 @@ function Chatbot({ lang = 'en', streamMode = true }) {
     // Check if it's a slash command
     if (userMessage.startsWith('/')) {
       const command = userMessage.slice(1).toLowerCase().split(' ')[0]
-      const result = handleCommand(command)
+      const result = await handleCommand(command)
       setMessages((prev) => [...prev, { text: userMessage, type: 'user' }, { text: result.text, type: result.type }])
       return
     }
@@ -636,14 +636,13 @@ function Chatbot({ lang = 'en', streamMode = true }) {
           body: JSON.stringify({
             message: userMessage,
             lang: lang,
-            history: conversationHistory,
+            history: conversationHistory.slice(-CHAT_HISTORY_LIMIT),
             stream: true,
           }),
         })
 
         if (!response.ok) {
-          console.error('Failed to get response')
-          // throw new Error('Failed to get response')
+          throw new Error(`Chat API responded with status ${response.status}`)
         }
 
         const reader = response.body.getReader()
@@ -675,8 +674,7 @@ function Chatbot({ lang = 'en', streamMode = true }) {
 
               // Handle error in stream
               if (data.error) {
-                // throw new Error(data.error)
-                console.error(data.error)
+                throw new Error(data.error)
               }
 
               const content = data.content
@@ -703,6 +701,10 @@ function Chatbot({ lang = 'en', streamMode = true }) {
               }
             }
           }
+        }
+
+        if (!accumulatedContent.trim()) {
+          throw new Error('Chat API returned an empty stream')
         }
 
         // Add complete message to conversation history
@@ -739,17 +741,24 @@ function Chatbot({ lang = 'en', streamMode = true }) {
           body: JSON.stringify({
             message: userMessage,
             lang: lang,
-            history: conversationHistory,
+            history: conversationHistory.slice(-CHAT_HISTORY_LIMIT),
             stream: false,
           }),
         })
 
         if (!response.ok) {
-          // throw new Error('Failed to get response')
-          console.error('Failed to get response')
+          throw new Error(`Chat API responded with status ${response.status}`)
         }
 
         const data = await response.json()
+
+        if (data.error) {
+          throw new Error(data.error)
+        }
+        if (typeof data.response !== 'string' || !data.response) {
+          throw new Error('Chat API responded with an invalid body')
+        }
+
         const assistantMessage = data.response
 
         setMessages((prev) => [...prev, { text: assistantMessage, type: 'assistant' }])
@@ -839,6 +848,7 @@ function Chatbot({ lang = 'en', streamMode = true }) {
           onChange={(e) => setInputValue(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={t.placeholder}
+          maxLength={CHAT_MESSAGE_MAX_LENGTH}
           disabled={isLoading}
           autoFocus
         />

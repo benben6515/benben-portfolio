@@ -8,7 +8,6 @@ import { BsTelephone, BsGithub } from 'react-icons/bs'
 import { AiOutlineMail, AiOutlineRollback, AiOutlineCopy, AiOutlinePrinter } from 'react-icons/ai'
 import { IoLanguageOutline } from 'react-icons/io5'
 
-import { BASE_URL } from '../config'
 import { copyToBoard } from '../helper'
 
 const labels = {
@@ -293,7 +292,7 @@ function ResumeProfile({ data, lang = 'en' }) {
         <IconItem as={Link} href={toggleLangHref} data-tooltip={t.toggleLang}>
           <IoLanguageOutline />
         </IconItem>
-        <IconItem onClick={() => copyToBoard(`${BASE_URL}/resume`)} data-tooltip={t.copyLink}>
+        <IconItem onClick={() => copyToBoard(window.location.href).catch((err) => console.error('Failed to copy:', err))} data-tooltip={t.copyLink}>
           <AiOutlineCopy />
         </IconItem>
         <IconItem onClick={() => print()} data-tooltip={t.printResume}>
