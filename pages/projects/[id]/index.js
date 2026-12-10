@@ -16,12 +16,14 @@ const project = ({ project }) => {
         <ProjectMedia image={project.image} video={project.video} width={project.imageWidth} height={project.imageHeight} alt={project.title} />
 
         <LinksWrapper>
-          <a href={project.demo} target="_blank" rel="noopener noreferrer">
-            <p>
-              <MdWebAsset aria-hidden="true" />
-              Demo
-            </p>
-          </a>
+          {project.demo ? (
+            <a href={project.demo} target="_blank" rel="noopener noreferrer">
+              <p>
+                <MdWebAsset aria-hidden="true" />
+                Demo
+              </p>
+            </a>
+          ) : null}
           {project.repo ? (
             <a href={project.repo} target="_blank" rel="noopener noreferrer">
               <p>

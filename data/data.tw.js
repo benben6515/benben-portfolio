@@ -81,8 +81,8 @@ export const projects = [
     video: '/images/projects/project-4.mp4',
     imageWidth: 600,
     imageHeight: 600,
-    demo: 'https://limitless-reef-07762.herokuapp.com/',
-    repo: 'https://limitless-reef-07762.herokuapp.com/',
+    demo: '',
+    repo: '',
     description: '使用 Express 跟 Sequelize 做的抽獎器，可以抽獎並設定獎品名稱跟中獎機率。',
     detail:
       '需要登入才可以設定獎品名稱跟中獎機率，並新增圖片網址，\n使用 Express 為後端的開發，前端上使用 ejs 做為顯示頁面（View）\n 首次嘗試了 MVP 架構來達成前後端分離，\n 資料庫則是採用 Sequelize ORM 去操控資料庫，\n 最後部署在 Heroku 平台上。 \n\n 小彩蛋：因為是部署在 Heroku 上所以會有冷起動問題（這不是彩蛋吧！）',
@@ -132,7 +132,7 @@ export const projects = [
     video: '/images/projects/project-6.mp4',
     imageWidth: 600,
     imageHeight: 600,
-    demo: 'https://progress-maker.benben.me',
+    demo: '',
     repo: 'https://github.com/benben6515/notion-tool',
     description: '使用 React, Tailwind 做的 Notion 進度條生成器',
     detail:

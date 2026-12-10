@@ -262,7 +262,7 @@ export const benben = {
     },
     {
       name: 'APEC 2021 Event',
-      demo: 'https://apec2021-rec-renewable-energy.com/event',
+      demo: 'https://web.archive.org/web/20240625032249/https://apec2021-rec-renewable-energy.com/event',
       repo: '',
       youtube: 'https://www.youtube.com/watch?v=u6AwnvPZ_6s',
       image: '/images/projects/large-project-3.webp', // poster / fallback
