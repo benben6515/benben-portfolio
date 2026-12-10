@@ -26,7 +26,7 @@ const QrInfo = styled.div`
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  h4 {
+  h3 {
     color: #7d7;
     font-size: 1.1rem;
   }
@@ -160,10 +160,10 @@ function Homepage({ data, lang = 'en' }) {
         <Card>
           <img className="img" src={data.avatar} alt={lang === 'en' ? "Benben's avatar" : 'Benben 的大頭照'} />
           <CardInfo>
-            <h3>
+            <h2>
               {data.englishName}
               <span>（{data.name}）</span>
-            </h3>
+            </h2>
             <p>
               <BsTelephone aria-hidden="true" /> {data.phone}
             </p>
@@ -203,7 +203,7 @@ function Homepage({ data, lang = 'en' }) {
         <QrSection>
           <img src={t.qrCode} width={150} height={150} alt="QR code" loading="lazy" />
           <QrInfo>
-            <h4>{t.qrTip}</h4>
+            <h3>{t.qrTip}</h3>
             <CopyButton onClick={handleCopy}>
               <AiOutlineCopy aria-hidden="true" />
               {copied ? t.copied : t.copyLink}

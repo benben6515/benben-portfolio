@@ -322,13 +322,13 @@ export const CardInfo = styled.div`
   flex-direction: column;
   align-items: flex-start;
   gap: 0.5rem;
-  h3 {
+  h2 {
     font-size: 1.5rem;
     border-bottom: 1px solid #333;
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
   }
-  h3 > span {
+  h2 > span {
     font-size: 1rem;
     font-weight: 500;
   }
