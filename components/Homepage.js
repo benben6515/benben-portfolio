@@ -100,7 +100,7 @@ const content = {
     resumeBtn: '👉 查看履歷',
     projectsBtn: '👉 查看作品集',
     blogBtn: '👉 查看部落格',
-    qrCode: 'https://i.imgur.com/jYTOeTV.png',
+    qrCode: '/images/qr-code.png',
     aboutTitle: 'About（關於我）',
     hashtags: '#前端🧙🏼 #OpenCode🤖 #Vim💫 #閱讀📚',
     aboutParagraphs: [
