@@ -315,6 +315,10 @@ export const Card = styled.div`
       height: 150px;
     }
   }
+  /* 320px phones: the fixed width plus the left padding pushed the page wider than the screen. */
+  @media screen and (max-width: 350px) {
+    width: calc(100vw - 3rem);
+  }
 `
 
 export const CardInfo = styled.div`
@@ -414,7 +418,7 @@ export const AboutMe = styled.div`
 
 // projects list page
 export const StyledProjectItem = styled.div`
-  width: 20rem;
+  width: min(20rem, 100%);
   border-radius: 0.8rem 0.8rem 0 0;
   border-top: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow:
@@ -444,8 +448,10 @@ export const StyledProjectItem = styled.div`
   }
   img,
   video {
-    width: 20rem;
-    height: 20rem;
+    /* Follows the card width (the card shrinks on narrow phones); the source clips are square. */
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
     object-fit: cover;
     transition: 0.4s;
     vertical-align: bottom;

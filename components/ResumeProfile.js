@@ -86,6 +86,7 @@ const ProfileWrapper = styled.main`
   gap: 2rem;
   background: #fff;
   width: clamp(300px, 70%, 960px);
+  max-width: calc(100% - 4rem); /* content-box: keeps the 2rem padding inside narrow screens */
   margin: 1rem auto 5rem;
   border-radius: 0.75rem;
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
@@ -96,6 +97,7 @@ const ProfileWrapper = styled.main`
   @media print {
     padding: 0 1rem;
     width: 100%;
+    max-width: none;
     box-shadow: none;
   }
 `
@@ -160,6 +162,7 @@ const Title = styled.h2`
   display: inline-block;
   color: #48c;
   font-size: 1.6rem;
+  overflow-wrap: anywhere; /* "Education/Experience" is one unbreakable word on narrow phones */
   border-bottom: 1px solid #48c;
   margin: 2rem 0 1.2rem;
   span {
@@ -266,7 +269,7 @@ const ProjectWrapper = styled.div`
   width: 100%;
   img,
   video {
-    width: clamp(300px, 70%, 500px);
+    width: clamp(min(300px, 100%), 70%, 500px);
     height: auto;
     object-fit: contain;
   }
