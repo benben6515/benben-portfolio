@@ -46,7 +46,7 @@ All API routes are in `/pages/api/`:
 - `/api/benben` - Returns resume/personal data (TW version)
 - `/api/projects` - Returns list of all projects
 - `/api/projects/[id]` - Returns single project by ID
-- `/api/chat` - Chatbot endpoint; validates `message`, `history` and `lang` and caps them with `CHAT_MESSAGE_MAX_LENGTH` / `CHAT_HISTORY_LIMIT` from `/config/index.js`
+- `/api/chat` - Chatbot endpoint; validates `message`, `history` and `lang` and caps them with `CHAT_MESSAGE_MAX_LENGTH` / `CHAT_ASSISTANT_MAX_LENGTH` / `CHAT_HISTORY_LIMIT` from `/config/index.js`; rate limited per client IP (10 requests a minute, best effort per serverless instance — `helper/rateLimit.js`)
 
 API handlers import data directly from `/data/` directory.
 

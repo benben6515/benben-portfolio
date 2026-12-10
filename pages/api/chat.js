@@ -1,9 +1,21 @@
 import { CHAT_API_URL, CHAT_API_KEY, CHAT_MODEL, CHAT_MESSAGE_MAX_LENGTH, CHAT_HISTORY_LIMIT, CHAT_ASSISTANT_MAX_LENGTH } from '../../config'
+import { clientIpOf, isWithinRateLimit } from '../../helper/rateLimit'
+
+// Best effort: each serverless instance counts on its own (see helper/rateLimit.js).
+const RATE_LIMIT_WINDOW_MS = 60 * 1000
+const RATE_LIMIT_MAX_REQUESTS = 10
+const chatHits = new Map()
 
 export default async function handler(req, res) {
   // Only allow POST requests
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' })
+  }
+
+  const rateLimit = isWithinRateLimit(chatHits, clientIpOf(req), Date.now(), RATE_LIMIT_MAX_REQUESTS, RATE_LIMIT_WINDOW_MS)
+  if (!rateLimit.allowed) {
+    res.setHeader('Retry-After', String(Math.ceil(rateLimit.retryAfterMs / 1000)))
+    return res.status(429).json({ error: 'Too many requests' })
   }
 
   const body = req.body ?? {}
