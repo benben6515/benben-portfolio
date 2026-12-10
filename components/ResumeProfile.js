@@ -80,6 +80,11 @@ const PageWrapper = styled.div`
   svg {
     color: #333;
   }
+  /* The global link colour is 4.4:1 on this white sheet; this passes WCAG AA. */
+  a,
+  a:visited {
+    color: #5061ff;
+  }
 `
 
 const ProfileWrapper = styled.main`
@@ -160,7 +165,7 @@ const IconItem = styled.button`
 
 const Title = styled.h2`
   display: inline-block;
-  color: #48c;
+  color: #3377bc;
   font-size: 1.6rem;
   overflow-wrap: anywhere; /* "Education/Experience" is one unbreakable word on narrow phones */
   border-bottom: 1px solid #48c;
